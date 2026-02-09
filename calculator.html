@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calculator</title>
+</head>
+<style>
+body{   
+    background-color:hsla(0, 24%, 41%, 0.192);
+    display: grid;
+    place-items: center; 
+}
+main{
+    background-color: rgb(203, 163, 240);
+    height: fit-content;
+    width: fit-content;
+    border-radius: 4px;
+    padding: 40px;
+    margin:50px;
+    top: 0;
+    position: absolute;
+}
+section #display{
+    padding: 5px;
+    height: 50px;
+    width: 280px;
+    margin-bottom: 30px;
+    outline: none;border-color: hsla(0, 0%, 0%, 0.473);
+}
+section #display::placeholder{
+    text-transform: uppercase;
+    padding-left: 20px;
+    font-size: large;
+    font-family: sans-serif;
+}
+.btns{
+    margin-left: 20px;
+    
+}
+.button{
+    padding: 20px;
+    margin: 3px;
+}
+</style>
+<body>
+    <main>
+        <section class="btns">
+            <input id="display" type="text" placeholder="enter numbers"><br>
+            <input type="button"value="1" onclick="appendToSceen('1')" class="button" id="btn">
+            <input type="button"value="2" onclick="appendToSceen('2')" class="button" id="btn">
+            <input type="button"value="3" onclick="appendToSceen('3')" class="button" id="btn"><br>
+            <input type="button"value="4" onclick="appendToSceen('4')" class="button" id="btn">
+            <input type="button"value="5" onclick="appendToSceen('5')" class="button" id="btn">
+            <input type="button"value="6" onclick="appendToSceen('6')" class="button" id="btn"><br>
+            <input type="button"value="7" onclick="appendToSceen('7')" class="button" id="btn">
+            <input type="button"value="8" onclick="appendToSceen('8')" class="button" id="btn">
+            <input type="button"value="9" onclick="appendToSceen('9')" class="button" id="btn"><br>
+            <input type="button"value="0" onclick="appendToSceen('0')" class="button" id="btn">
+            <input type="button"value="+" onclick="appendToSceen('+')" class="button" id="btn">
+            <input type="button"value="-" onclick="appendToSceen('-')" class="button" id="btn"><br>
+            <input type="button"value="*" onclick="appendToSceen('*')" class="button" id="btn">
+            <input type="button"value="/" onclick="appendToSceen('/')" class="button" id="btn">
+            <input type="button"value="=" onclick="calculate()" class="button" id="btn"><br>
+            <input type="button"value="AC" onclick="clearSceen()" class="button" id="btn">
+        </section>
+    </main>
+
+<script>
+
+const display = document.querySelector('#display');
+let previousvalue = "";
+
+function appendToSceen(value){
+    if(previousvalue == ""){
+        previousvalue = value;
+        display.value = value;
+    } else if(previousvalue == "0" && value == "."){
+        display.value = "0.";
+    } else{
+        display.value += value;
+    }
+}
+
+function clearSceen(){
+    previousvalue = "";
+    display.value = "";
+}
+function calculate(){
+    let result = eval(display.value);
+    display.value = result;
+    previousvalue = "";
+}
+</script>
+
+</body>
+</html>
